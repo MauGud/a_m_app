@@ -1,5 +1,10 @@
 # Cinco pulsos al día (UTC). En CDMX: 8:00, 12:00, 16:00, 20:00 y 23:00.
 # Vercel Hobby solo corre un cron al día; este workflow es el que sí da cinco.
+#
+# Para activar este cron, configura estos secrets en GitHub:
+#   Settings > Secrets and variables > Actions > New repository secret
+#   - APP_URL: URL de tu app desplegada (ej: https://tu-app.vercel.app)
+#   - CRON_SECRET: mismo valor que CRON_SECRET en tus variables de Vercel
 name: five-a-day
 on:
   schedule:
@@ -19,7 +24,9 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
-            echo "Faltan secrets APP_URL y CRON_SECRET en el repo."
-            exit 1
+            echo "⏸️  Secrets no configurados - cron inactivo (esto no es un error)"
+            echo "   Para activar: Settings > Secrets > APP_URL y CRON_SECRET"
+            exit 0
           fi
+          echo "🔔 Enviando pulso a ${APP_URL%/}/api/cron/tick"
           curl -fsS -H "Authorization: Bearer ${CRON_SECRET}" "${APP_URL%/}/api/cron/tick"

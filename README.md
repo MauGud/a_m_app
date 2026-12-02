@@ -13,8 +13,6 @@ Aplicación web privada para parejas. Comparte momentos, organiza actividades y 
 
 ## Tecnologías
 
-## Tecnologías
-
 - Next.js 14 (App Router)
 - TypeScript
 - Tailwind CSS (paleta pastel)
@@ -50,6 +48,20 @@ vercel
 
 # Seguir las instrucciones y agregar las variables de entorno
 ```
+
+### 4. Activar Notificaciones (Opcional)
+
+La app envía notificaciones push de recordatorios de pagos y otros avisos. Vercel Hobby solo permite 1 cron al día, así que usamos GitHub Actions para 5 pulsos diarios.
+
+**Para activar las notificaciones:**
+
+1. En Vercel, agrega la variable de entorno `CRON_SECRET` con un token largo aleatorio
+2. En GitHub, ve a **Settings > Secrets and variables > Actions**
+3. Agrega estos secrets:
+   - `APP_URL`: URL de tu app (ej: `https://tu-app.vercel.app`)
+   - `CRON_SECRET`: el mismo valor que pusiste en Vercel
+
+Sin estos secrets, el workflow corre sin hacer nada (no genera errores).
 
 ## Desarrollo Local
 
